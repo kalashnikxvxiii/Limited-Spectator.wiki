@@ -1,5 +1,3 @@
-# Commands Reference
-
 Limited Spectator provides two main commands for entering and exiting spectator mode.
 
 ## Version Compatibility
