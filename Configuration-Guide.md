@@ -1,5 +1,3 @@
-# Configuration Guide
-
 ## ⚠️ Beta Version Only
 
 **This configuration system is only available in v1.1.0-beta.**
