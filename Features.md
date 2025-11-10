@@ -1,5 +1,3 @@
-# Features
-
 Limited Spectator provides a comprehensive set of features designed to allow safe, controlled observation of your Minecraft world while maintaining gameplay balance and server security.
 
 ## 📌 Version Notice
