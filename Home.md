@@ -82,7 +82,7 @@ Perfect for server admins who want to allow temporary observation without compro
 
 ## 🔧 Requirements
 
-- **Minecraft**: 1.21.1
+- **Minecraft**: 1.21.x
 - **NeoForge**: 21.1.213 or higher
 - **Java**: 21 or higher
 - **Side**: Server-required, client-optional (for HUD features)
