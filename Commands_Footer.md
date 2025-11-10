@@ -1,1 +1,0 @@
-Next: Learn about [Features](https://github.com/kalashnikxvxiii-collab/Limited-Spectator/wiki/Features) or check [FAQ & Troubleshooting](https://github.com/kalashnikxvxiii-collab/Limited-Spectator/wiki/FAQ-and-Troubleshooting) for common issues.
