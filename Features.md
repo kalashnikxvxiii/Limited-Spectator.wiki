@@ -25,14 +25,13 @@ Players in spectator mode can fly freely within configured boundaries.
 - Speed controlled by vanilla flight mechanics
 - No noclip (cannot fly through blocks)
 
-**Configuration** (Beta v1.1.0 only):
+**Configuration**:
 ```toml
-[abilities]
+[player_abilities]
   enable_flight = true
-  auto_start_flying = true
 ```
 
-**Stable v1.0.2**: Flight always enabled, cannot be disabled.
+**Note**: Players must double-tap spacebar to start flying (ADVENTURE mode limitation).
 
 **Advantages Over Vanilla Spectator**:
 - Cannot phase through blocks
@@ -132,12 +131,10 @@ Granular control over world interactions.
 **Configuration** (Beta v1.1.0 only):
 ```toml
 [interactions]
-  allow_block_breaking = false
-  allow_block_placing = false
   interactable_blocks = ["minecraft:oak_door", "minecraft:lever"]
 ```
 
-**Stable v1.0.2**: Block breaking/placing always blocked. Interactable blocks hardcoded to doors, trapdoors, fence gates.
+**Note**: Block breaking/placing always blocked in ADVENTURE mode at GameMode level (cannot be overridden).
 
 **Blocked by Default**:
 - Breaking blocks
@@ -172,14 +169,13 @@ interactable_blocks = [
 - Prevents damage to players and mobs
 - Prevents villager trading
 
-**Configuration** (Beta v1.1.0 only):
+**Configuration**:
 ```toml
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
 ```
 
-**Stable v1.0.2**: PvP and mob attacks always blocked, cannot be enabled.
+**Note**: Mob attacks are **always blocked**. Mobs don't target players with `mayfly=true` anyway (Minecraft core behavior).
 
 **Blocked Actions**:
 - Attacking players
@@ -272,13 +268,8 @@ Automatically hides the HUD for a cleaner viewing experience.
 - F1 key toggles HUD temporarily
 
 **Configuration** (Beta v1.1.0 only):
-```toml
-[client]
-  auto_hide_hud = true
-  allow_f1_hud_toggle = true
-```
 
-**Stable v1.0.2**: HUD always auto-hides, F1 toggle always allowed.
+**Note**: HUD always auto-hide when entering spectator mode. F1 key can toggle HUD temporarily. Thius behavior is hard-coded and cannot be configured.
 
 **Hidden Elements**:
 - Hotbar
