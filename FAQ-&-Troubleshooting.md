@@ -395,17 +395,13 @@ This is a bug or unexpected behavior. Stable uses fixed 75 blocks. Check server 
      ]
    ```
 
-2. **Enable block interactions globally** (not recommended)
-   ```toml
-   allow_block_breaking = true
-   allow_block_placing = true
-   ```
+**Note**: Block breaking and placing are **always disabled** in ADVENTURE mode (Minecraft GameMode restriction).
 
 **If using Stable v1.0.2**:
 
 Only doors, trapdoors, and fence gates are interactable (hardcoded). Cannot be changed.
 
-**Both versions**:
+**For all versions**:
 
 - **Client-side issue**: Ensure Limited Spectator is installed on your client too
 
@@ -473,22 +469,19 @@ Dimension travel is always blocked (hardcoded). If you can still travel, there's
 
 **Symptoms**:
 - HUD stays visible
-- `auto_hide_hud = true` but hotbar/health still shown
+- Hotbar/health/hunger bars still shown in spectator mode
 
 **Solutions**:
 
 1. **Install client-side**
    HUD hiding requires Limited Spectator on the **client**. It won't work with server-only installation.
 
-2. **Check config** (Beta v1.1.0 only)
-   ```toml
-   [client]
-     auto_hide_hud = true
-   ```
-   **Stable v1.0.2**: HUD auto-hide is always enabled (hardcoded).
+2. **HUD Behavior**
+   HUD is **always automatically hidden** when entering spectator mode (hard-coded behavior).
+   Press **F1** to toggle HUD visibility temporarily.
 
 3. **Use F1 manually**
-   Press F1 to hide HUD manually (vanilla Minecraft feature)
+   Press F1 to show/hide HUD.
 
 ---
 
@@ -549,10 +542,8 @@ Dimension travel is always blocked (hardcoded). If you can still travel, there's
    - Shader mods
    - Entity count in view
 
-2. **Disable HUD hiding**
-   ```toml
-   auto_hide_hud = false
-   ```
+2. **Use F1 to toggle HUD**
+   Press **F1** to temporarily show HUD (includes debug info)
 
 ---
 
