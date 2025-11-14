@@ -37,29 +37,22 @@ The config file is automatically generated on first launch with 25+ options orga
   teleport_back_on_exceed = true
   reset_position_on_logout = true
 
-[abilities]
+[player_abilities]
   enable_invulnerability = true
   enable_flight = true
-  auto_start_flying = true
   spectator_gamemode = "ADVENTURE"
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
   allow_item_drop = false
   allow_item_pickup = false
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
   interactable_blocks = ["minecraft:oak_door", ...]
 
 [commands]
   spectator_command_permission_level = 0
   survival_command_permission_level = 0
   require_op_for_spectator = false
-
-[client]
-  auto_hide_hud = true
-  allow_f1_hud_toggle = true
 
 [messages]
   use_action_bar_messages = true
@@ -121,11 +114,9 @@ See the full [Configuration Guide](Configuration-Guide) for details on every opt
 ```toml
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
   allow_item_drop = false
   allow_item_pickup = false
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
 
   # Custom block whitelist (any Minecraft block ID)
   interactable_blocks = [
@@ -214,63 +205,18 @@ The beta correctly saves and restores your dimension when using `/survival`, pre
 
 ## 🐛 Known Issues
 
-The beta has **three high-priority known issues**:
+### Known Limitations
 
-### High Priority Issues
+#### 1. Fall Damage Cannot Be Enabled
 
-#### 1. Fall Damage Not Working (enable_invulnerability=false)
+**Status**: Minecraft Engine Limitation (Not a Bug)
+**Severity**: N/A
 
-**Status**: Under Investigation
-**Severity**: High
+**Description**: Fall damage is **always prevented** when `mayfly=true` (Minecraft core behavior). This cannot be changed even with `enable_invulnerability=false`.
 
-**Description**: Players with `enable_invulnerability = false` still don't take fall damage due to Minecraft's core behavior with `mayfly=true` in Adventure mode.
+**Workaround**: None. This is a Minecraft engine limitation, not a mod issue.
 
-**Workaround**: None currently. Invulnerability effectively cannot be disabled.
-
-**Impact**: Servers wanting spectators to be vulnerable to fall damage cannot achieve this.
-
----
-
-#### 2. Auto-Start Flying Not Working (auto_start_flying=true)
-
-**Status**: Under Investigation
-**Severity**: High
-
-**Description**: Players must manually double-tap spacebar to start flying even with `auto_start_flying = true`.
-
-**Workaround**: Manually press spacebar twice after using `/spectator`.
-
-**Impact**: Minor inconvenience. Players can still fly, just not automatically.
-
-**Technical Details**: Client-server flying state packet synchronization issue.
-
----
-
-#### 3. Block Breaking/Placing Not Working
-
-**Status**: Under Investigation
-**Severity**: Medium
-
-**Description**: Even with `allow_block_breaking = true` and `allow_block_placing = true`, blocks cannot be broken/placed in Adventure mode due to vanilla restrictions.
-
-**Workaround**: Use `spectator_gamemode = "SPECTATOR"` (not recommended due to noclip).
-
-**Impact**: Configuration options `allow_block_breaking` and `allow_block_placing` are effectively non-functional.
-
----
-
-### Medium Priority Issues
-
-#### 4. HUD Edge Cases
-
-**Status**: Minor
-**Severity**: Low
-
-**Issues**:
-- `auto_hide_hud=false` + `allow_f1_hud_toggle=false`: Vanilla F1 still works (expected vanilla behavior)
-- `auto_hide_hud=true` + `allow_f1_hud_toggle=false`: Brief HUD flash (~1 frame) on spectator entry
-
-**Impact**: Minimal. HUD hiding works in most cases.
+**Impact**: Spectators are always protected from fall damage. `enable_invulnerability` protects against other damage types (drowning, lava, fire, etc.)
 
 ---
 
