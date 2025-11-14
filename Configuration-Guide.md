@@ -93,19 +93,20 @@ Prevents players from logging out at distant locations and logging back in outsi
 Controls player capabilities and game mode behavior in spectator mode.
 
 ```toml
-[abilities]
+[player_abilities]
   enable_invulnerability = true
   enable_flight = true
-  auto_start_flying = true
   spectator_gamemode = "ADVENTURE"
 ```
 
 #### `enable_invulnerability`
 - **Type**: Boolean
 - **Default**: `true`
-- **Description**: Make players invulnerable to all damage
+- **Description**: Make players invulnerable to damege (mobs, lava, fire, cacti, drowning, etc.)
 
 Recommended to keep `true` to prevent accidental deaths while spectating.
+
+**Note**: Fall damege is ALWAYS prevented when `mayfly=true` (Minecraft engine behavior). This cannot be disabled even with `enable_invulnerability=false`
 
 #### `enable_flight`
 - **Type**: Boolean
@@ -114,12 +115,7 @@ Recommended to keep `true` to prevent accidental deaths while spectating.
 
 Core feature. Set to `false` if you want ground-only spectating (unusual).
 
-#### `auto_start_flying`
-- **Type**: Boolean
-- **Default**: `true`
-- **Description**: Automatically start flying when entering spectator mode
-
-When `false`, players must double-tap space to start flying manually.
+**Note**: Players must double-tap spacebar to start flying (Minecraft ADVENTURE mode limitation).
 
 #### `spectator_gamemode`
 - **Type**: String
@@ -141,11 +137,9 @@ Granular control over what players can interact with.
 ```toml
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
   allow_item_drop = false
   allow_item_pickup = false
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
   interactable_blocks = [
     "minecraft:oak_door",
     "minecraft:iron_door",
@@ -172,12 +166,9 @@ Granular control over what players can interact with.
 
 Set to `true` only if your server allows spectators to participate in PvP.
 
-#### `allow_mob_attacks`
-- **Type**: Boolean
-- **Default**: `false`
-- **Description**: Allow attacking mobs
+**Note**: Mob are always blocked. Mobs don't target players with `mayfly=true` aniway (Minecraft core behavior).
 
-Enable if you want spectators to help with mob control.
+**Note**: Block breaking and placing are always blocked in ADVENTURE mode at the GameMode level (cannot be overridden).
 
 #### `allow_item_drop`
 - **Type**: Boolean
@@ -193,19 +184,12 @@ Prevents spectators from transferring items to other players.
 
 Prevents spectators from collecting loot or resources.
 
-#### `allow_block_breaking`
+#### `allow_inventory_crafting`
 - **Type**: Boolean
 - **Default**: `false`
-- **Description**: Allow breaking blocks
+- **Description**: Allow using inventory crafting (2x2 grid)
 
-Enable only if you want spectators to modify the world.
-
-#### `allow_block_placing`
-- **Type**: Boolean
-- **Default**: `false`
-- **Description**: Allow placing blocks
-
-Enable only if you want spectators to build.
+Prevents spectators from crafting items in their inventory.
 
 #### `interactable_blocks`
 - **Type**: String array
@@ -286,31 +270,12 @@ When `true`, only players with OP status can use spectator commands, ignoring pe
 
 ---
 
-### 🖥️ Client & HUD Settings
+### 🖥️ Client & HUD Behavior
 
-Client-side visual experience settings.
+**HUD is automatically hidden** when entering spectator mode for a cleaner viewing experience.
+**F1 key** can be used to temporarily show the HUD.
 
-```toml
-[client]
-  auto_hide_hud = true
-  allow_f1_hud_toggle = true
-```
-
-#### `auto_hide_hud`
-- **Type**: Boolean
-- **Default**: `true`
-- **Description**: Automatically hide HUD when entering spectator mode
-
-Provides a cleaner viewing experience without hotbar, health, etc.
-
-**Note**: Only works if Limited Spectator is installed on the client.
-
-#### `allow_f1_hud_toggle`
-- **Type**: Boolean
-- **Default**: `true`
-- **Description**: Allow F1 key to temporarily show HUD in spectator mode
-
-When `true`, pressing F1 will toggle HUD visibility temporarily.
+This behavior is hard-coded and cannot be configured.
 
 ---
 
@@ -359,19 +324,16 @@ For competitive servers where spectating should be highly restricted:
   teleport_back_on_exceed = true
   reset_position_on_logout = true
 
-[abilities]
+[player_abilities]
   enable_invulnerability = true
   enable_flight = true
-  auto_start_flying = true
   spectator_gamemode = "ADVENTURE"
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
   allow_item_drop = false
   allow_item_pickup = false
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
   interactable_blocks = []  # No interactions allowed
 
 [commands]
@@ -397,11 +359,9 @@ For cooperative servers where spectators can help a bit:
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = true  # Can help with mobs
   allow_item_drop = false
   allow_item_pickup = true  # Can collect loot
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = true
   interactable_blocks = [
     "minecraft:oak_door",
     "minecraft:stone_button",
@@ -426,11 +386,9 @@ For creative servers where spectators need more freedom:
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = true
   allow_item_drop = true
   allow_item_pickup = true
-  allow_block_breaking = false  # Still prevent griefing
-  allow_block_placing = false
+  allow_inventory_crafting = true
   interactable_blocks = [
     "minecraft:oak_door",
     "minecraft:oak_button",
@@ -457,12 +415,10 @@ For admins testing the server:
 
 [interactions]
   allow_pvp = true
-  allow_mob_attacks = true
   allow_item_drop = true
   allow_item_pickup = true
-  allow_block_breaking = true
-  allow_block_placing = true
-  # All blocks interactable
+  allow_inventory_crafting = true
+  interactable_blocks = [] # All blocks interactable
 
 [commands]
   spectator_command_permission_level = 0
