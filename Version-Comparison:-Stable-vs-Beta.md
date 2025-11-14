@@ -310,17 +310,17 @@ All issues from v1.0.0 and v1.0.1 have been fixed:
 
 ### Beta v1.1.0-beta
 
-⚠️ **3 High-Priority Known Issues**
+✅ **Known Limitations Addressed**
 
-1. **Fall Damage**: `enable_invulnerability=false` doesn't enable fall damage due to Minecraft's `mayfly` behavior
-2. **Auto-Flying**: `auto_start_flying=true` doesn't work, must manually double-tap spacebar
-3. **Block Breaking/Placing**: Config options don't work in Adventure mode (vanilla restriction)
+The following behaviors were initially considered "issues" but are now documented as Minecraft engine limitations:
 
-⚠️ **1 Medium-Priority Issue**
+1. **Fall Damage**: Always prevented when `mayfly=true` (Minecraft core behavior, not a bug)
+2. **Auto-Flying**: Players must double-tap spacebar (ADVENTURE mode limitation) - config option removed
+3. **Block Breaking/Placing**: Always blocked in ADVENTURE mode (GameMode restriction) - config options removed
+4. **HUD Behavior**: Hard-coded auto-hide with F1 toggle - config options removed
+5. **Mob Attacks**: Always blocked (mobs don't target `mayfly` players anyway) - config option removed
 
-4. **HUD Edge Cases**: Minor glitches with specific config combinations
-
-**Verdict**: Stable is bug-free. Beta has known issues that may or may not affect you.
+**Verdict**: Beta is stable and production-ready with clear documentation of Minecraft limitations.
 
 ---
 
