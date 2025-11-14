@@ -35,8 +35,8 @@ When executed:
 
 1. **Saves Current Position**: Your exact coordinates are saved as the "starting position"
 2. **Changes Game Mode**: Sets you to Adventure mode with flight abilities
-3. **Enables Flight**: Automatically starts flying (if `auto_start_flying = true`)
-4. **Hides HUD**: Hides the HUD for cleaner viewing (if client-side mod is installed and `auto_hide_hud = true`)
+3. **Enables Flight**: Players can double-tap spacebar to start flying
+4. **Hides HUD**: Hides the HUD for cleaner viewing (F1 key toggles temporarily)
 5. **Applies Restrictions**: All configured restrictions take effect immediately
 
 ### Success Message
