@@ -43,11 +43,9 @@ All configuration examples below are available. Test thoroughly before deploying
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
   allow_item_drop = false
   allow_item_pickup = false
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
   interactable_blocks = []
 
 [commands]
@@ -81,11 +79,9 @@ All configuration examples below are available. Test thoroughly before deploying
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = true
   allow_item_drop = false
   allow_item_pickup = true
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
   interactable_blocks = [
     "minecraft:oak_door",
     "minecraft:stone_button",
@@ -124,11 +120,9 @@ All configuration examples below are available. Test thoroughly before deploying
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = true
   allow_item_drop = true
   allow_item_pickup = true
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = true
   interactable_blocks = [
     "minecraft:oak_door",
     "minecraft:chest",
@@ -165,26 +159,21 @@ All configuration examples below are available. Test thoroughly before deploying
   teleport_back_on_exceed = true
   reset_position_on_logout = true
 
-[abilities]
+[player_abilities]
   enable_invulnerability = true
   enable_flight = true
-  auto_start_flying = true
 
 [interactions]
   allow_pvp = false
-  allow_mob_attacks = false
   allow_item_drop = false
   allow_item_pickup = false
-  allow_block_breaking = false
-  allow_block_placing = false
+  allow_inventory_crafting = false
   interactable_blocks = ["minecraft:oak_door"]
 
 [commands]
   spectator_command_permission_level = 0
   require_op_for_spectator = false
 
-[client]
-  auto_hide_hud = true
 ```
 
 **Rationale**:
@@ -192,7 +181,7 @@ All configuration examples below are available. Test thoroughly before deploying
 - Full invulnerability for AFK safety
 - Minimal interactions (doors only)
 - Public access for all players
-- Auto HUD hiding for immersion
+- HUD automatically hidden (F1 to toggle)
 
 ---
 
@@ -582,17 +571,15 @@ tasks:
 
 ---
 
-### Spectators Can Break Blocks Despite Config
+### Spectators Can Break/Place Blocks
 
-**Diagnosis**:
-1. Check `allow_block_breaking = false` in config
-2. Check for mod conflicts (other mods overriding events)
-3. Verify server-side enforcement is working
+**Note**: Block breaking and placing are **always disabled** in ADVENTURE mode at the GameMode level. This cannot be changed or configured.
 
-**Solutions**:
-1. Reload config
-2. Remove conflicting mods
-3. Check logs for event cancellation messages
+If spectators can break blocks, they are likely not in Limited Spectator mode. Verify with:
+1. Check if player is in spectator mode (`/spectator` was used)
+2. Verify `spectator_gamemode = "ADVENTURE"` in config
+3. Check for mod conflicts overriding game modes
+4. Check logs for event cancellation messages
 
 ---
 
