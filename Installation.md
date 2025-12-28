@@ -23,6 +23,7 @@ Limited Spectator has two versions available:
 ### 📦Previous Versions
 
 For legacy servers, older versions remain available:
+- [v1.1.1 (Previous Stable)](../../releases/tag/v1.1.1) - Previous stable release
 - [v1.0.2 (Previous Stable)](../../releases/tag/v1.1.1) - Hardcoded settings, no config file
 - [v1.1.0-beta (Superseded)](../../releases/tag/v1.1.0-beta) - Beta version superseded by v1.1.1
 
@@ -34,7 +35,7 @@ Before installing, ensure your system meets these requirements:
 
 | Component | Requirement |
 |-----------|-------------|
-| **Minecraft** | 1.21.x |
+| **Minecraft** | 1.21.1+ |
 | **Mod Loader** | NeoForge 21.1.217+ |
 | **Java** | Java 21 or higher |
 | **Operating System** | Windows, Linux, macOS |
