@@ -2,11 +2,11 @@ Common questions and solutions for Limited Spectator.
 
 ## 📌 Version Notice
 
-**Current Stable Version: v1.1.1**
+**Current Stable Version: v1.2.1**
 
-This FAQ covers Limited Spectator v1.1.1 with full configuration support. Configuration examples can be customized in `config/limitedspectator-common.toml`.
+This FAQ covers Limited Spectator v1.2.1 with full configuration support. Configuration examples can be customized in `config/limitedspectator-common.toml`.
 
-Legacy versions (v1.0.2, 1.1.0-beta) are superseded by v1.1.1.
+Legacy versions (v1.0.2, 1.1.0-beta, v1.1.1) are superseded by v1.2.1.
 
 ---
 
@@ -28,7 +28,7 @@ Legacy versions (v1.0.2, 1.1.0-beta) are superseded by v1.1.1.
 
 #### Q: Does this work with Forge or only NeoForge?
 
-**A**: **NeoForge only**. This mod is built for NeoForge 21.1.213+ and will not work with Forge.
+**A**: **NeoForge only**. This mod is built for NeoForge 21.1.217+ and will not work with Forge.
 
 - **NeoForge 1.21.1**: ✅ Supported
 - **Forge 1.21.1**: ❌ Not supported
@@ -63,8 +63,8 @@ Legacy versions (v1.0.2, 1.1.0-beta) are superseded by v1.1.1.
 
 **A**: Yes! Install Limited Spectator in your client `mods/` folder.
 
-- **Beta v1.1.0**: Configuration file at `run/config/limitedspectator-common.toml`
-- **Stable v1.0.2**: No config file, uses default settings
+- **Stable v1.2.1**: Configuration file at `run/config/limitedspectator-common.toml`
+- **Legacy v1.0.2**: No config file, uses default settings
 
 ---
 
@@ -77,9 +77,9 @@ Legacy versions (v1.0.2, 1.1.0-beta) are superseded by v1.1.1.
 - Improve compatibility with anti-cheat plugins
 - Allow granular interaction control
 
-**Beta v1.1.0 only**: If you need noclip, set `spectator_gamemode = "SPECTATOR"` in config (not recommended for servers).
+**Stable v1.2.1**: If you need noclip, set `spectator_gamemode = "SPECTATOR"` in config (not recommended for servers).
 
-**Stable v1.0.2**: Always uses Adventure mode, cannot be changed.
+**Legacy v1.0.2**: Always uses Adventure mode, cannot be changed.
 
 ---
 
@@ -87,8 +87,8 @@ Legacy versions (v1.0.2, 1.1.0-beta) are superseded by v1.1.1.
 
 **A**: No, not in either version.
 
-- **Beta v1.1.0**: All players share the same `max_distance` config value
-- **Stable v1.0.2**: All players use the fixed 75-block limit
+- **Stable v1.2.1**: All players share the same `max_distance` config value
+- **Legacy v1.0.2**: All players use the fixed 75-block limit
 
 **Workaround**: Use permission mods to grant some players access to `/tp` commands for extended travel.
 
@@ -138,11 +138,11 @@ This hides the player but their nametag may still be visible.
 
 ### Configuration Questions
 
-**⚠️ Beta v1.1.0 Only**: These questions apply only to the beta version with configuration system. Stable v1.0.2 has no config file.
+**⚠️ Stable v1.1.1+ Only**: These questions apply only to the stable version with configuration system. Legacy v1.0.2 has no config file.
 
 #### Q: Why don't my config changes apply?
 
-**A** (Beta v1.1.0 only): You need to reload the configuration. Use:
+**A** (Stable v1.1.1+ only): You need to reload the configuration. Use:
 
 ```
 /reload
@@ -154,15 +154,15 @@ Or restart the server.
 
 #### Q: Can I have different configs for different worlds/dimensions?
 
-**A** (Beta v1.1.0 only): No, Limited Spectator uses a single global config (`limitedspectator-common.toml`) for all worlds and dimensions.
+**A** (Stable v1.1.1+ only): No, Limited Spectator uses a single global config (`limitedspectator-common.toml`) for all worlds and dimensions.
 
 ---
 
 #### Q: What happens if I set `max_distance = 0`?
 
-**A** (Beta v1.1.0 only): Players will be immediately teleported back to their starting position. Essentially, they cannot move. Set to `-1` for unlimited distance instead.
+**A** (Stable v1.1.1+ only): Players will be immediately teleported back to their starting position. Essentially, they cannot move. Set to `-1` for unlimited distance instead.
 
-**Stable v1.0.2**: This option does not exist. Fixed at 75 blocks.
+**Leagcy v1.0.2**: This option does not exist. Fixed at 75 blocks.
 
 ---
 
@@ -191,11 +191,11 @@ Or restart the server.
    ```
    /version
    ```
-   Must show NeoForge 21.1.213 or higher, **not Forge**.
+   Must show NeoForge 21.1.217 or higher, **not Forge**.
 
 2. **Verify JAR Location**
    - File must be in `mods/` folder
-   - File name: `LimitedSpectator-1.21.1-1.1.0-beta.jar`
+   - File name: `LimitedSpectator-1.21.x-1.2.1.jar`
    - No extra folders (not `mods/LimitedSpectator/...`)
 
 3. **Check Server Logs**
@@ -205,7 +205,7 @@ Or restart the server.
    ```
 
 4. **Verify Minecraft Version**
-   Must be Minecraft 1.21.1 (not 1.21, 1.20, etc.)
+   Must be Minecraft 1.21.1+ (not 1.21, 1.20, etc.)
 
 5. **Check for Conflicts**
    Remove other spectator/gamemode mods temporarily.
@@ -225,15 +225,15 @@ Or restart the server.
    java -version
    ```
 
-2. Update NeoForge to 21.1.213+
+2. Update NeoForge to 21.1.217+
 
 3. Check for mod conflicts in error log
 
 ---
 
-#### Problem: Config file not generating (Beta v1.1.0 only)
+#### Problem: Config file not generating (Stable v1.1.1+ only)
 
-**Note**: Stable v1.0.2 does NOT have a config file. If you're using stable, this is expected.
+**Note**: Legacy v1.0.2 does NOT have a config file. If you're using stable, this is expected.
 
 **Symptoms** (Beta only):
 - `config/limitedspectator-common.toml` doesn't exist
@@ -241,7 +241,7 @@ Or restart the server.
 
 **Solutions**:
 
-1. Verify you're using Beta v1.1.0, not Stable v1.0.2
+1. Verify you're using Stable v1.1.1+ only, not Legacy v1.0.2
 2. Start the server **fully** (wait for "Done" message)
 3. Check `config/` folder permissions (must be writable)
 4. Look for config errors in `logs/latest.log`
@@ -273,14 +273,14 @@ Or restart the server.
 
 **Solutions**:
 
-1. **If using Beta v1.1.0**: Check config permission levels:
+1. **If using Stable v1.1.1+**: Check config permission levels:
    ```toml
    [commands]
      spectator_command_permission_level = 0
      require_op_for_spectator = false
    ```
 
-2. **If using Stable v1.0.2**: Permission is fixed at level 0. You need OP to bypass if there's a permission error.
+2. **If using Legacy v1.0.2**: Permission is fixed at level 0. You need OP to bypass if there's a permission error.
 
 3. Ask admin for OP status:
    ```
@@ -348,7 +348,7 @@ Or restart the server.
 
 **Solutions**:
 
-**If using Beta v1.1.0**:
+**If using Stable v1.1.1+**:
 
 1. **Check distance limit**
    ```toml
@@ -369,7 +369,7 @@ Or restart the server.
 
 4. Reload config: `/reload`
 
-**If using Stable v1.0.2**:
+**If using Legacy v1.0.2**:
 
 This is a bug or unexpected behavior. Stable uses fixed 75 blocks. Check server logs for errors.
 
@@ -384,7 +384,7 @@ This is a bug or unexpected behavior. Stable uses fixed 75 blocks. Check server 
 
 **Solutions**:
 
-**If using Beta v1.1.0**:
+**If using Stable v1.1.1+**:
 
 1. **Check interactable blocks list**
    ```toml
@@ -397,7 +397,7 @@ This is a bug or unexpected behavior. Stable uses fixed 75 blocks. Check server 
 
 **Note**: Block breaking and placing are **always disabled** in ADVENTURE mode (Minecraft GameMode restriction).
 
-**If using Stable v1.0.2**:
+**If using Legacy v1.0.2**:
 
 Only doors, trapdoors, and fence gates are interactable (hardcoded). Cannot be changed.
 
@@ -407,15 +407,15 @@ Only doors, trapdoors, and fence gates are interactable (hardcoded). Cannot be c
 
 ---
 
-#### Problem: Can still drop/pickup items despite config (Beta v1.1.0 only)
+#### Problem: Can still drop/pickup items despite config (Stable v1.1.1+ only)
 
-**Note**: Stable v1.0.2 always blocks item drop/pickup. No config needed.
+**Note**: Legacy v1.0.2 always blocks item drop/pickup. No config needed.
 
-**Symptoms** (Beta only):
+**Symptoms** (Stable only):
 - `allow_item_drop = false` but items drop
 - `allow_item_pickup = false` but items are picked up
 
-**Solutions** (Beta only):
+**Solutions** (Stable only):
 
 1. **Reload configuration**
    ```
@@ -437,11 +437,11 @@ Only doors, trapdoors, and fence gates are interactable (hardcoded). Cannot be c
 
 **Symptoms**:
 - Can enter Nether/End portals
-- (Beta only) `allow_dimension_travel = false` but can change dimensions
+- (Stable only) `allow_dimension_travel = false` but can change dimensions
 
 **Solutions**:
 
-**If using Beta v1.1.0**:
+**If using Stable v1.1.1+**:
 
 1. **Reload config**
    ```
@@ -459,7 +459,7 @@ Only doors, trapdoors, and fence gates are interactable (hardcoded). Cannot be c
 3. **Portal bypass**
    Some mods/plugins may override dimension events. Check for conflicts.
 
-**If using Stable v1.0.2**:
+**If using Legacy v1.0.2**:
 
 Dimension travel is always blocked (hardcoded). If you can still travel, there's a mod conflict or bug.
 
@@ -639,9 +639,9 @@ To test a mod for compatibility:
 
 If you find a bug, please report it on [GitHub Issues](../../issues/new) with:
 
-1. **Mod version**: `1.21.1-1.1.0-beta`
+1. **Mod version**: `1.21.x-1.2.1`
 2. **NeoForge version**: From `/version` command
-3. **Minecraft version**: 1.21.1
+3. **Minecraft version**: 1.21.1+
 4. **Steps to reproduce**: Detailed steps to recreate the bug
 5. **Expected behavior**: What should happen
 6. **Actual behavior**: What actually happens
